@@ -1,0 +1,1091 @@
+/* ==========================================================
+   Romantic Date Landing
+   Version 3.0
+   Part 1
+========================================================== */
+
+/* ==========================
+   RESET
+========================== */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ==========================
+   ROOT
+========================== */
+
+:root{
+
+    --white:#ffffff;
+
+    --text:#fdfdfd;
+
+    --glass:rgba(255,255,255,.12);
+
+    --glassBorder:rgba(255,255,255,.22);
+
+    --shadow:rgba(0,0,0,.35);
+
+    --pink:#ff6d96;
+
+    --orange:#ff9472;
+
+}
+
+/* ==========================
+   HTML
+========================== */
+
+html{
+
+    width:100%;
+
+    height:100%;
+
+}
+
+/* ==========================
+   BODY
+========================== */
+
+body{
+
+    width:100vw;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    position:relative;
+
+    font-family:"Montserrat",sans-serif;
+
+    color:var(--text);
+
+    background:#10131d;
+
+}
+
+/* ==========================
+   BACKGROUND
+========================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:url("../assets/images/background.png");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    transform:scale(1);
+
+    animation:backgroundZoom 30s ease-in-out infinite alternate;
+
+    z-index:-20;
+
+}
+
+/* ==========================
+   DARK OVERLAY
+========================== */
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            rgba(0,0,0,.15),
+
+            rgba(0,0,0,.45)
+
+        );
+
+    backdrop-filter:blur(2px);
+
+    pointer-events:none;
+
+    z-index:-10;
+
+}
+
+/* ==========================
+   PETALS
+========================== */
+
+#petals{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:1;
+
+}
+
+#petals.celebration{
+
+    animation: petalsGlow 2s ease-in-out infinite;
+
+}
+
+/* ==========================
+   MAIN SCENE
+========================== */
+
+.scene{
+
+    position:relative;
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+    padding-left:12%;
+
+    padding-right:8%;
+	
+	padding-top:40px;
+
+    overflow:hidden;
+
+}
+
+
+/* ==========================
+   GLASS CARD
+========================== */
+
+.card{
+
+    position:relative;
+
+    width:440px;
+    max-width:90%;
+
+    padding:36px 40px;
+
+    display:flex;
+    flex-direction:column;
+
+    border-radius:40px;
+
+    /* Почти прозрачное стекло */
+    background:rgba(255,255,255,.02);
+
+    /* Очень тонкая рамка */
+    border:1px solid rgba(255,255,255,.10);
+
+    /* Сильнее размываем фон */
+   backdrop-filter: blur(14px);
+   -webkit-backdrop-filter: blur(14px);
+    /* Почти незаметная тень */
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.12),
+    inset 0 0 0 1px rgba(255,255,255,.06);
+
+    overflow:hidden;
+
+    z-index:20;
+	
+	transition:
+    transform .5s ease,
+    box-shadow .5s ease;
+	
+	animation: cardShow 1.2s ease forwards;
+	opacity:0;
+
+}
+.card:hover{
+
+    transform:
+        translateY(-8px)
+        scale(1.02);
+
+    box-shadow:
+        0 35px 80px rgba(0,0,0,.28);
+
+}
+
+/* красивый блик */
+
+/*.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:36px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.08),
+            rgba(255,255,255,.02) 45%,
+        );
+
+    pointer-events:none;
+
+}*/
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:40px;
+
+    background:rgba(255,255,255,.02);
+
+    pointer-events:none;
+
+}
+
+/* ==========================
+   TEXT
+========================== */
+
+.subtitle{
+
+    font-size:14px;
+
+    letter-spacing:5px;
+
+    text-transform:uppercase;
+
+    color:#ffe8d6;
+
+    margin-bottom:14px;
+
+}
+
+.card h1{
+    color:#fffdf8;
+	text-shadow:0 2px 12px rgba(0,0,0,.25);
+	animation:
+    textAppear .8s ease .5s forwards;
+	opacity:0;
+}
+
+
+#typewriter{
+	
+	color:rgba(255,255,255,.88);
+
+    min-height:190px;
+
+    font-size:17px;
+
+    line-height:1.9;
+
+	animation:
+    textAppear .8s ease .8s forwards;
+	opacity:0;
+
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.buttons{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+    margin-top:30px;
+
+}
+
+.buttons button{
+
+    width:100%;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:18px;
+
+    font-family:inherit;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* Кнопка ДА */
+
+#yesBtn{
+
+    color:#fff;
+
+    background:linear-gradient(
+        135deg,
+        #ff6b8a,
+        #ff8d6d
+    );
+
+    box-shadow:
+        0 10px 30px rgba(255,107,138,.35);
+		
+	background-size:200% 200%;
+	animation:buttonGlow 6s ease infinite;
+	filter:drop-shadow(0 0 12px rgba(255,110,150,.35));
+}
+
+#yesBtn:hover{
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 16px 35px rgba(255,107,138,.55);
+
+}
+
+/* Кнопка ПОДУМАТЬ */
+
+#thinkBtn{
+
+    color:white;
+
+    background:rgba(255,255,255,.04);
+	
+	backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+}
+
+#thinkBtn:hover{
+
+    background:rgba(255,255,255,.15);
+
+    transform:
+        translateY(-2px);
+
+}
+
+/* Блик */
+
+.buttons button::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:60%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.35),
+
+        transparent
+
+    );
+
+    transition:left .8s;
+
+}
+
+.buttons button:hover::before{
+
+    left:150%;
+
+}
+
+
+/* ==========================
+   ANIMATIONS
+========================== */
+
+@keyframes backgroundZoom{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+
+@keyframes shine{
+
+    from{
+
+        left:-120%;
+
+    }
+
+    to{
+
+        left:170%;
+
+    }
+
+}
+@keyframes cardAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(40px)
+            scale(.97);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+@keyframes cardShow{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(40px)
+            scale(.96);
+
+        filter:blur(8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter:blur(0);
+
+    }
+
+}
+@keyframes textAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes cardHide{
+
+    from{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        opacity:0;
+
+        transform:
+            scale(.9)
+            translateY(-30px);
+
+    }
+
+}
+/* ==========================================
+   SUCCESS SCREEN
+========================================== */
+
+#success{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.35);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    z-index:100;
+
+    opacity:0;
+
+    transition:.6s;
+
+}
+
+
+#success.active{
+
+    display:flex;
+
+    opacity:1;
+
+}
+
+#success.active .success-card{
+
+    animation:successShow .8s ease forwards;
+
+}
+
+@keyframes successShow{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(40px)
+            scale(.9);
+
+        filter:blur(8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter:blur(0);
+
+    }
+
+}
+
+
+/* карточка после ответа */
+
+.success-card{
+
+    width:420px;
+
+    max-width:90%;
+
+    padding:45px;
+
+    text-align:center;
+
+    border-radius:40px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(25px);
+
+    -webkit-backdrop-filter:blur(25px);
+
+    box-shadow:
+
+    0 25px 70px rgba(255,110,150,.18),
+    0 0 80px rgba(255,110,150,.12),
+    inset 0 0 40px rgba(255,255,255,.04);
+
+	animation:
+    cardGlow 4s ease-in-out infinite;
+
+}
+
+
+/* заголовок */
+
+.success-card h2{
+
+    font-family:"Marck Script",cursive;
+
+    font-size:52px;
+
+    color:white;
+
+    margin-bottom:20px;
+
+    opacity:0;
+
+    animation:
+        thanksTitle .8s ease .5s forwards;
+
+}
+
+
+/* текст */
+
+.success-card p{
+
+    color:rgba(255,255,255,.9);
+
+    font-size:18px;
+
+    line-height:1.7;
+	opacity:0;
+
+	animation:
+    thanksText .8s ease 1s forwards;
+
+}
+
+
+/* дата, время, место */
+
+.meeting{
+
+    margin-top:30px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    font-size:20px;
+
+}
+
+.meeting p{
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    animation:fadeUp .8s ease forwards;
+
+}
+
+.meeting p:nth-child(1){
+
+    animation-delay:1.8s;
+
+}
+
+.meeting p:nth-child(2){
+
+    animation-delay:2.3s;
+
+}
+
+.meeting p:nth-child(3){
+
+    animation-delay:2.8s;
+
+}
+
+@keyframes buttonGlow{
+
+    0%{
+        background-position:left center;
+    }
+
+    50%{
+        background-position:right center;
+    }
+
+    100%{
+        background-position:left center;
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes petalsGlow{
+
+    0%{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.02);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes thanksTitle{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(-25px)
+            scale(.9);
+
+        filter:blur(8px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter:blur(0);
+
+    }
+
+}
+
+
+
+@keyframes thanksText{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(20px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+@keyframes cardGlow{
+
+    0%{
+
+        box-shadow:
+
+        0 25px 70px rgba(255,110,150,.15),
+        0 0 60px rgba(255,110,150,.08);
+
+    }
+
+
+    50%{
+
+        box-shadow:
+
+        0 25px 90px rgba(255,110,150,.35),
+        0 0 100px rgba(255,110,150,.18);
+
+    }
+
+
+    100%{
+
+        box-shadow:
+
+        0 25px 70px rgba(255,110,150,.15),
+        0 0 60px rgba(255,110,150,.08);
+
+    }
+
+}
+
+.heart-top{
+
+    font-size:55px;
+
+    animation:
+        heartBeat 1.8s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            0 0 15px rgba(255,80,120,.7)
+        );
+
+    margin-bottom:10px;
+
+}
+
+
+@keyframes heartBeat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.15);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width:768px){
+
+    .scene{
+
+        justify-content:center;
+
+        align-items:center;
+
+        padding:20px;
+
+    }
+
+    .card{
+
+        width:100%;
+
+        max-width:380px;
+
+        padding:30px 25px;
+
+        border-radius:30px;
+
+    }
+
+    .subtitle{
+
+        font-size:12px;
+
+        letter-spacing:4px;
+
+    }
+
+    .card h1{
+
+        font-size:40px;
+
+    }
+
+    #typewriter{
+
+        min-height:auto;
+
+        font-size:16px;
+
+        line-height:1.8;
+
+    }
+
+    .buttons button{
+
+        height:55px;
+
+        font-size:16px;
+
+    }
+
+    .success-card{
+
+        width:92%;
+
+        padding:35px 25px;
+
+    }
+
+    .success-card h2{
+
+        font-size:42px;
+
+    }
+
+    .meeting{
+
+        font-size:18px;
+
+    }
+
+    #musicButton{
+
+        width:52px;
+
+        height:52px;
+
+        bottom:20px;
+
+        right:20px;
+
+    }
+
+}@media (max-width:420px){
+
+    .card{
+
+        padding:25px 20px;
+
+    }
+
+    .card h1{
+
+        font-size:34px;
+
+    }
+
+    #typewriter{
+
+        font-size:15px;
+
+    }
+
+    .buttons{
+
+        gap:12px;
+
+    }
+
+    .buttons button{
+
+        height:52px;
+
+        font-size:15px;
+
+    }
+
+    .success-card h2{
+
+        font-size:36px;
+
+    }
+
+}
